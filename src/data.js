@@ -42,13 +42,6 @@ export const hero = {
   primaryCta: { label: "View Projects", href: "#projects" },
   secondaryCta: { label: "Contact Me", href: "#contact" },
   cvCta: { label: "Download CV", href: site.cvUrl },
-  profile: {
-    // To show a photo, put the image in /public (for example /profile.jpg)
-    // and set image to "/profile.jpg". When empty, a monogram card is shown.
-    image: "",
-    imageAlt: "Portrait of Ahmed Mohamed Soliman",
-    initials: site.initials,
-  },
 };
 
 export const about = {

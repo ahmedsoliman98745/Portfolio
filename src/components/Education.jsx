@@ -1,61 +1,46 @@
-import { Award, GraduationCap } from 'lucide-react'
 import { education } from '../data.js'
-import SectionHeading from './SectionHeading.jsx'
+import useReveal from '../hooks/useReveal.js'
+import SectionLabel from './SectionLabel.jsx'
 
-// Maps an education item's icon name from data.js to a lucide icon.
-const itemIcons = {
-  graduation: GraduationCap,
-  award: Award,
-}
-
+// Minimal hairline rows with serif index numbers, matching the project cards.
 export default function Education() {
+  const [ref, isVisible] = useReveal()
+
   return (
     <section
       id="education"
+      className="section section-lined"
       aria-labelledby="education-title"
-      className="border-y border-slate-200/70 bg-slate-50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-slate-900/40"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          id="education-title"
-          eyebrow={education.eyebrow}
-          title={education.title}
-          subtitle={education.subtitle}
-        />
+      <div className="container">
+        <div ref={ref} className={`reveal ${isVisible ? 'is-visible' : ''}`}>
+          <header className="section-head">
+            <div>
+              <SectionLabel number="04">{education.eyebrow}</SectionLabel>
+              <h2 id="education-title" className="section-title">
+                {education.title}
+              </h2>
+            </div>
+            <p className="section-sub">{education.subtitle}</p>
+          </header>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {education.items.map((item) => {
-            const Icon = itemIcons[item.icon] ?? GraduationCap
+          <div className="edu-list">
+            {education.items.map((item, index) => (
+              <article key={item.id} className="edu-item">
+                <span className="edu-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
 
-            return (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-teal-300 sm:p-7 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-400"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
-                    {item.year}
-                  </span>
+                <div className="edu-body">
+                  <p className="eyebrow">{item.kind}</p>
+                  <h3 className="edu-title">{item.title}</h3>
+                  <p className="edu-institution">{item.institution}</p>
                 </div>
 
-                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
-                  {item.kind}
-                </p>
-                <h3 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-50">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-slate-600 dark:text-slate-400">
-                  {item.institution}
-                </p>
+                <span className="edu-year">{item.year}</span>
               </article>
-            )
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

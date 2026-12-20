@@ -3,31 +3,44 @@ import Contact from './components/Contact.jsx'
 import Education from './components/Education.jsx'
 import Footer from './components/Footer.jsx'
 import Hero from './components/Hero.jsx'
+import Marquee from './components/Marquee.jsx'
 import Navbar from './components/Navbar.jsx'
 import Projects from './components/Projects.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import Skills from './components/Skills.jsx'
+import Spotlight from './components/Spotlight.jsx'
+import Statement from './components/Statement.jsx'
 import { ui } from './data.js'
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-700 dark:bg-slate-950 dark:text-slate-300">
-      <a href="#main-content" className="skip-link">
-        {ui.skipToContent}
-      </a>
+    <>
+      {/* Ambient layers: spotlight behind the content, progress bar and grain above it. */}
+      <Spotlight />
+      <ScrollProgress />
+      <div className="grain" aria-hidden="true" />
 
-      <Navbar />
+      <div className="site">
+        <a href="#main-content" className="skip-link">
+          {ui.skipToContent}
+        </a>
 
-      <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Contact />
-      </main>
+        <Navbar />
 
-      <Footer />
-    </div>
+        <main id="main-content" tabIndex={-1}>
+          <Hero />
+          <Marquee />
+          <Statement />
+          <About />
+          <Skills />
+          <Projects />
+          <Education />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </>
   )
 }
 
