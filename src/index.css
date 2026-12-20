@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Tailwind v4 is configured in CSS. This enables the `dark:` variant
+   whenever the <html> element has the `dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Offset anchor targets so the sticky header never covers a heading. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-teal-400);
+  }
+
+  ::selection {
+    background-color: var(--color-teal-100);
+    color: var(--color-slate-950);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-teal-800);
+    color: var(--color-white);
+  }
+}
+
+/* "Skip to main content" link: hidden above the screen until focused. */
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 60;
+  border-radius: 0.75rem;
+  background-color: var(--color-teal-700);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* The skip link moves focus to <main>, which is a region rather than a control. */
+#main-content:focus {
+  outline: none;
+}
+
+.dark .skip-link {
+  background-color: var(--color-teal-400);
+  color: var(--color-slate-950);
+}
+
+/* Subtle dotted background for the hero monogram card. */
+.bg-dot-grid {
+  background-image: radial-gradient(rgb(148 163 184 / 0.35) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .bg-dot-grid {
+  background-image: radial-gradient(rgb(100 116 139 / 0.4) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
